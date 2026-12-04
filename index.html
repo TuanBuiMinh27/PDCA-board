@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PDCA Dashboard – Plant 2</title>
+<style>
+:root{--bg:#fff;--card:#f5f5f2;--tx:#1d1d1b;--mut:#6b6b66;--bd:#dcdcd6;--ac:#c8102e;--ok:#1f7a3d;--wn:#b7791f;--no:#b3261e;--na:#9a9a94;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#222221;--tx:#ecece8;--mut:#9a9a94;--bd:#3a3a38;--ok:#6fcf8a;--wn:#e8b04a;--no:#f08a82;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161615;--card:#222221;--tx:#ecece8;--mut:#9a9a94;--bd:#3a3a38;--ok:#6fcf8a;--wn:#e8b04a;--no:#f08a82;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 8px;font-weight:600}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-bottom:3px solid var(--ac);padding-bottom:10px;margin-bottom:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:6px 10px}
+button{cursor:pointer}button:hover{border-color:var(--ac)}
+.nav button.on,.tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
+.tile{text-align:left;background:var(--card);border:1px solid var(--bd);border-left:6px solid var(--na);border-radius:10px;padding:10px 12px;display:block}
+.tile.ok{border-left-color:var(--ok)}.tile.wn{border-left-color:var(--wn)}.tile.no{border-left-color:var(--no)}
+.tl{font-weight:500;color:var(--mut);font-size:12px}.tl i{font-style:normal;display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--ac);color:#fff;margin-right:6px;font-size:12px}
+.tile b{display:block;font-size:28px;font-weight:600;line-height:1.2;margin:4px 0}
+.tile span{font-size:11px;color:var(--mut)}
+.pb{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--bd);margin-top:6px}.pb u{background:var(--ok)}.pb s{background:var(--no)}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin-bottom:14px}
+.card{background:var(--card);border-radius:10px;padding:12px 14px}
+.row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:none;padding:6px 2px}
+.row.on{background:var(--bg)}.row em{font-style:normal;color:var(--no);font-weight:600;min-width:48px;text-align:right}.row span{flex:1}
+.pdca{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pdca .card b{display:block;font-size:24px;font-weight:600}.pdca .card small{color:var(--mut)}.pdca .card:nth-child(4){border-top:3px solid var(--no)}
+.wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:10px}
+table{border-collapse:collapse;min-width:1100px;width:100%}
+th,td{padding:4px 6px;border-bottom:1px solid var(--bd);text-align:center;white-space:nowrap}
+th{background:var(--card);font-weight:500;font-size:12px;color:var(--mut)}
+td:first-child,th:first-child{position:sticky;left:0;background:var(--bg);text-align:left;min-width:210px;white-space:normal;z-index:1}th:first-child{background:var(--card)}
+td input{width:56px;text-align:right;padding:4px 6px}td input.g{width:68px}
+.cur{background:var(--card)}.sub{display:block;color:var(--mut);font-size:11px}
+.badge{padding:2px 8px;border-radius:10px;font-size:12px;font-weight:500;color:#fff;background:var(--na);border:0}
+.HIT,.DONE{background:var(--ok)}.MISS,.OVER{background:var(--no)}.PENDING{background:var(--wn)}
+td.t{text-align:left;white-space:normal;min-width:160px;max-width:300px}
+.x{color:var(--no);border-color:transparent;background:none}
+.form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.form input[type=text]{flex:1;min-width:200px}
+details{border:1px solid var(--bd);border-radius:10px;padding:10px 14px;margin-top:12px}summary{cursor:pointer;font-weight:500}
+.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+#msg{color:var(--mut);min-height:20px}.empty{padding:28px;text-align:center;color:var(--mut)}
+@media(max-width:800px){.tiles{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.pdca{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><main>
+<header><h1>PDCA Dashboard – Plant 2</h1>
+<div class="bar nav"><button data-p="ov" class="on">Tổng quan</button><button data-p="dp">Bộ phận</button><button data-p="ac">Action</button>
+<select id="yr" aria-label="Năm"></select><select id="mo" aria-label="Tháng"></select>
+<button id="imp">Nhập từ Excel</button><input type="file" id="file" accept=".xlsx" hidden></div></header>
+<div id="view"></div><p id="msg"></p>
+</main>
+<script>
+const G=[['S','EHS','An toàn'],['Q','QA','Chất lượng'],['D','PRO','Sản xuất'],['C','ENG','Bảo trì'],['I','ISCE','ISCE'],['P','HR','Con người']];
+const D=['EHS','QA','PRO','ENG','ISCE','HR','PROJECT','LEADERSHIP'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),f=v=>v==null?'–':+(+v).toFixed(3);
+const today=new Date().toLocaleDateString('sv');
+let db=null,K=[],V={},A=[],P=[],page='ov',dept='EHS',year=new Date().getFullYear(),mon=new Date().getMonth(),sel=null,pending=false,ask=null,afD='ALL',afS='open';
+const say=(t,bad)=>{const m=$('#msg');m.textContent=t;m.style.color=bad?'var(--no)':'var(--mut)'};
+const val=(id,m)=>V[`${id}_${year}-${pad(m+1)}`]?.v;
+const cyt=k=>{for(let m=mon;m>=0;m--){const v=val(k.id,m);if(v!=null)return v}return null};
+const stat=k=>{const c=cyt(k),g=k.goal;if(c==null||g==null)return'';return(k.dir==='lower'?c<=g:c>=g)?'HIT':'MISS'};
+const gap=k=>{const c=cyt(k),g=k.goal;return Math.abs(c-g)/(Math.abs(g)||1)};
+const over=a=>a.due&&a.due<today&&a.status!=='DONE';
+$('#yr').innerHTML=[year-1,year,year+1].map(y=>`<option${y===year?' selected':''}>${y}</option>`).join('');
+$('#mo').innerHTML=Array.from({length:12},(_,m)=>`<option value="${m}"${m===mon?' selected':''}>Đến T${m+1}</option>`).join('');
+$('#yr').onchange=e=>{year=+e.target.value;render()};$('#mo').onchange=e=>{mon=+e.target.value;render()};
+document.querySelector('.nav').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;page=b.dataset.p;document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x===b));render()});
+
+function spark(k){
+  const p=Array.from({length:12},(_,m)=>val(k.id,m)),a=p.filter(v=>v!=null);if(a.length<2)return'';
+  const g=typeof k.goal==='number'?k.goal:null,all=g!=null?a.concat(g):a;let lo=Math.min(...all),hi=Math.max(...all);if(lo===hi){lo--;hi++}
+  const Y=v=>22-(v-lo)/(hi-lo)*20;let d='';p.forEach((v,m)=>{if(v!=null)d+=(d?'L':'M')+(4+m*7.5)+' '+Y(v)});
+  return`<svg width="90" height="26" viewBox="0 0 90 26" aria-hidden="true">${g!=null?`<line x1="0" x2="90" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--mut)" stroke-dasharray="3 3"/>`:''}<path d="${d}" fill="none" stroke="var(--ac)" stroke-width="1.8"/></svg>`;
+}
+function chart(k){
+  if(!k)return'<div class="empty">Chọn một KPI để xem xu hướng.</div>';
+  const pts=Array.from({length:12},(_,m)=>val(k.id,m)),g=typeof k.goal==='number'?k.goal:null,all=pts.filter(v=>v!=null).concat(g!=null?[g]:[]);
+  if(!all.length)return`<div class="empty">${esc(k.name)}: chưa có số liệu.</div>`;
+  let lo=Math.min(...all),hi=Math.max(...all);if(lo===hi){lo-=1;hi+=1}
+  const X=m=>40+m*(580/11),Y=v=>140-(v-lo)/(hi-lo)*105;let path='',dots='';
+  pts.forEach((v,m)=>{if(v==null)return;path+=(path?'L':'M')+X(m)+' '+Y(v);dots+=`<circle cx="${X(m)}" cy="${Y(v)}" r="3.5" fill="var(--ac)"/><text x="${X(m)}" y="${Y(v)-9}" text-anchor="middle" font-size="11" fill="var(--mut)">${f(v)}</text>`});
+  return`<h2>${esc(k.name)} <span style="color:var(--mut);font-weight:400">· ${esc(k.dept)} · ${year}</span></h2><svg width="100%" viewBox="0 0 680 175" role="img" aria-label="Xu hướng theo tháng">`+
+  (g!=null?`<line x1="40" x2="620" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--mut)" stroke-dasharray="5 4"/><text x="624" y="${Y(g)+4}" font-size="11" fill="var(--mut)">MT ${f(g)}</text>`:'')+
+  `<path d="${path}" fill="none" stroke="var(--ac)" stroke-width="2.2"/>${dots}`+Array.from({length:12},(_,m)=>`<text x="${X(m)}" y="165" text-anchor="middle" font-size="11" fill="${m===mon?'var(--ac)':'var(--mut)'}">T${m+1}</text>`).join('')+'</svg>';
+}
+function ovView(){
+  if(!K.length)return'<div class="empty">Chưa có dữ liệu. Bấm “Nhập từ Excel” và chọn file ISCE_2026_Plant_2_PDCA_BOARD.xlsx.</div>';
+  const tiles=G.map(([l,d,n])=>{
+    let h=0,m=0,x=0;K.filter(k=>k.dept===d).forEach(k=>{const s=stat(k);s==='HIT'?h++:s==='MISS'?m++:x++});
+    const t=h+m,c=!t?'na':m===0?'ok':m/t<=.3?'wn':'no';
+    return`<button class="tile ${c}" data-go="${d}"><div class="tl"><i>${l}</i>${n}</div><b>${t?Math.round(h/t*100)+'%':'–'}</b><span>${h} đạt · ${m} lệch · ${x} chưa có số</span><div class="pb"><u style="width:${t?h/t*100:0}%"></u><s style="width:${t?m/t*100:0}%"></s></div></button>`}).join('');
+  const miss=K.filter(k=>stat(k)==='MISS').sort((a,b)=>gap(b)-gap(a));
+  const sk=K.find(k=>k.id===sel)||miss[0]||K.find(k=>cyt(k)!=null);
+  const list=miss.slice(0,9).map(k=>`<button class="row ${sk&&k.id===sk.id?'on':''}" data-sel="${esc(k.id)}"><span>${esc(k.name)}<small class="sub">${esc(k.dept)} · ${f(cyt(k))} / MT ${f(k.goal)}</small></span><em>${Math.round(gap(k)*100)}%</em></button>`).join('')||'<div class="empty">Không có KPI lệch mục tiêu.</div>';
+  const pl={DONE:0,DOING:0,'TO DO':0};P.forEach(p=>{if(pl[p.status]!=null)pl[p.status]++});
+  const ho=K.filter(k=>stat(k)==='HIT').length,mi=miss.length,op=A.filter(a=>a.status!=='DONE'),ov=op.filter(over).length;
+  return`<div class="tiles">${tiles}</div><div class="grid"><div class="card"><h2>KPI lệch mục tiêu nhiều nhất</h2>${list}</div><div class="card">${chart(sk)}</div></div>`+
+  `<div class="pdca"><div class="card"><small>PLAN · Masterplan</small><b>${P.length}</b><small>hạng mục</small></div>`+
+  `<div class="card"><small>DO · Thực hiện</small><b>${P.length?Math.round(pl.DONE/P.length*100):0}%</b><small>${pl.DONE} xong · ${pl.DOING} đang làm · ${pl['TO DO']} chưa làm</small></div>`+
+  `<div class="card"><small>CHECK · KPI</small><b>${ho} / ${ho+mi}</b><small>đạt mục tiêu · ${mi} lệch</small></div>`+
+  `<div class="card"><small>ACT · Hành động</small><b>${op.length}</b><small>đang mở · ${ov} quá hạn</small></div></div>`;
+}
+function dpView(){
+  const list=K.filter(k=>k.dept===dept);
+  let h=`<div class="tabs">${D.map(d=>`<button data-d="${d}" class="${d===dept?'on':''}">${d} (${K.filter(k=>k.dept===d).length})</button>`).join('')}</div><div class="wrap"><table><tr><th>Chỉ tiêu</th><th>Mục tiêu</th>`+Array.from({length:12},(_,m)=>`<th class="${m===mon?'cur':''}">T${m+1}</th>`).join('')+'<th>Xu hướng</th><th>CYTD</th><th>Kết quả</th></tr>';
+  if(!list.length)h+='<tr><td colspan="17" class="empty">Bộ phận này chưa có KPI.</td></tr>';
+  list.forEach(k=>{const s=stat(k);
+    h+=`<tr><td>${esc(k.name)}<span class="sub">${esc(k.line||'')} ${k.dir==='lower'?'· thấp hơn là tốt':'· cao hơn là tốt'}</span></td><td><input class="g" type="number" step="any" data-g="${esc(k.id)}" value="${k.goal??''}"></td>`+
+    Array.from({length:12},(_,m)=>`<td class="${m===mon?'cur':''}"><input type="number" step="any" data-k="${esc(k.id)}" data-m="${m}" value="${val(k.id,m)??''}"></td>`).join('')+
+    `<td>${spark(k)}</td><td>${f(cyt(k))}</td><td>${s?`<span class="badge ${s}">${s}</span>`:'–'}</td></tr>`});
+  return h+'</table></div>';
+}
+function acView(){
+  const l=A.filter(a=>(afD==='ALL'||a.dept===afD)&&(afS==='all'||(afS==='open'?a.status!=='DONE':afS==='over'?over(a):a.status==='DONE')));
+  l.sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
+  let h=`<div class="bar" style="margin-bottom:10px"><select id="fd"><option value="ALL">Tất cả bộ phận</option>${D.map(d=>`<option${d===afD?' selected':''}>${d}</option>`).join('')}</select><select id="fs">${[['open','Đang mở'],['over','Quá hạn'],['done','Hoàn thành'],['all','Tất cả']].map(x=>`<option value="${x[0]}"${x[0]===afS?' selected':''}>${x[1]}</option>`).join('')}</select><span style="color:var(--mut)">${l.length} action</span></div><div class="wrap"><table style="min-width:900px"><tr><th>Bộ phận</th><th>Vấn đề</th><th>Nguyên nhân</th><th>Hành động</th><th>PIC</th><th>Hạn</th><th>Trạng thái</th><th></th></tr>`;
+  if(!l.length)h+='<tr><td colspan="8" class="empty">Không có action phù hợp.</td></tr>';
+  l.forEach(a=>{const st=over(a)?'OVER':a.status;
+    h+=`<tr><td style="text-align:left;position:static">${esc(a.dept)}<span class="sub">${esc(a.code||'')}</span></td><td class="t">${esc(a.issue)}</td><td class="t">${esc(a.cause)}</td><td class="t">${esc(a.plan)}</td><td>${esc(a.pic)}</td><td>${esc(a.due||'–')}</td>`+
+    `<td><button class="badge ${st}" data-tg="${esc(a.id)}" title="Bấm để đổi trạng thái">${st==='OVER'?'QUÁ HẠN':a.status==='DONE'?'XONG':'ĐANG MỞ'}</button></td>`+
+    `<td>${ask===a.id?`<button class="x" data-dl="${esc(a.id)}">Xóa?</button><button data-no="1">Hủy</button>`:`<button class="x" data-ak="${esc(a.id)}">Xóa</button>`}</td></tr>`});
+  return h+`</table></div><details><summary>Thêm action mới</summary><div class="form"><select id="ad">${D.map(d=>`<option>${d}</option>`).join('')}</select><input type="text" id="ai" placeholder="Vấn đề (issue)"><input type="text" id="ap" placeholder="Hành động"><input type="text" id="aw" placeholder="PIC" style="min-width:100px;flex:0 0 120px"><input type="date" id="at"><button class="pri" id="aa">Thêm</button></div></details>`;
+}
+function render(){$('#view').innerHTML=page==='ov'?ovView():page==='dp'?dpView():acView()}
+function sched(){const a=document.activeElement;if(a&&a.tagName==='INPUT'&&a.closest('#view'))pending=true;else render()}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!document.activeElement?.closest('#view')){pending=false;render()}},0));
+const num=x=>{if(typeof x==='number')return x;if(typeof x!=='string')return null;const t=x.trim().replace(',','.');if(!t)return null;const n=parseFloat(t);return isNaN(n)?null:t.endsWith('%')?n/100:n};
+const guard=async(fn,ok)=>{if(!db)return say('Chưa kết nối kho dữ liệu.',1);try{await fn();say(ok||'Đã lưu.')}catch(e){say('Không lưu được: '+(e.message||e.code),1)}};
+const V_=$('#view');
+V_.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.m!==undefined){const id=`${t.dataset.k}_${year}-${pad(+t.dataset.m+1)}`,r=db&&db.collection('vals').doc(id);guard(async()=>{if(t.value.trim()==='')await r.delete();else{const v=num(t.value);if(v==null)throw new Error('Giá trị không hợp lệ');await r.set({kpi:t.dataset.k,y:year,m:+t.dataset.m,v})}})}
+  else if(t.dataset.g!==undefined)guard(()=>db.collection('kpis').doc(t.dataset.g).update({goal:num(t.value)}));
+  else if(t.id==='fd'){afD=t.value;render()}else if(t.id==='fs'){afS=t.value;render()}});
+V_.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.go){dept=d.go;page='dp';document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p==='dp'))}
+  else if(d.sel)sel=d.sel;else if(d.d)dept=d.d;
+  else if(d.tg){const a=A.find(x=>x.id===d.tg);guard(()=>db.collection('acts').doc(a.id).update({status:a.status==='DONE'?'PENDING':'DONE'}));return}
+  else if(d.ak)ask=d.ak;else if(d.no)ask=null;
+  else if(d.dl){ask=null;guard(()=>db.collection('acts').doc(d.dl).delete(),'Đã xóa action.');return}
+  else if(b.id==='aa'){const i=$('#ai').value.trim();if(!i)return say('Nhập vấn đề.',1);
+    guard(async()=>{await db.collection('acts').doc().set({dept:$('#ad').value,issue:i,plan:$('#ap').value.trim(),pic:$('#aw').value.trim(),due:$('#at').value||null,cause:'',code:'',status:'PENDING',order:Date.now()});['#ai','#ap','#aw'].forEach(s=>$(s).value='')},'Đã thêm action.');return}
+  else return;
+  render()});
+
+$('#imp').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{
+  const fl=e.target.files[0];e.target.value='';if(!fl)return;if(!db)return say('Chưa kết nối kho dữ liệu.',1);
+  try{
+    if(!window.XLSX)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=()=>no(new Error('Không tải được thư viện đọc Excel'));document.head.appendChild(s)});
+    const wb=XLSX.read(await fl.arrayBuffer(),{cellDates:true}),jobs=[],c=n=>db.collection(n);
+    const iso=v=>v instanceof Date?new Date(v.getTime()+12*36e5).toISOString().slice(0,10):null;
+    const sc=wb.Sheets['SCORECARD'],rw=(ws,r0)=>{const e=XLSX.utils.decode_range(ws['!ref']);return XLSX.utils.sheet_to_json(ws,{header:1,defval:null,range:{s:{r:r0,c:0},e:{r:e.e.r,c:Math.max(e.e.c,20)}}})};
+    if(sc){let parent='',o=Date.now();rw(sc,5).forEach((r,i)=>{
+      const name=String(r[2]??'').trim();if(!name||r[1]==null)return;const il=/^(aseptic|snack)$/i.test(name);if(!il)parent=name;
+      const id='x'+String(r[1]).trim().replace(/[^\w.~:@+-]/g,'_'),line=il?name[0].toUpperCase()+name.slice(1).toLowerCase():'',fx=(sc['T'+(6+i)]?.f)||'';
+      jobs.push(()=>c('kpis').doc(id).set({name:il?`${parent} – ${line}`:name,dept:String(r[3]??'').trim().toUpperCase(),line,goal:num(r[5]),dir:fx.includes('<=')?'lower':'higher',order:o+i}));
+      for(let m=0;m<12;m++){const v=num(r[6+m]);if(v!=null)jobs.push(()=>c('vals').doc(`${id}_${year}-${pad(m+1)}`).set({kpi:id,y:year,m,v}))}})}
+    const mp=wb.Sheets['MASTERPLAN'];
+    if(mp)rw(mp,2).forEach(r=>{if(r[2]==='Sub'&&r[3])jobs.push(()=>c('plan').doc(String(r[3]).trim().replace(/[^\w.~:@+-]/g,'_')).set({dept:String(r[1]||'').trim(),status:String(r[11]||'').trim().toUpperCase()}))});
+    wb.SheetNames.filter(n=>/^ACT_/.test(n)).forEach(n=>{
+      const rows=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,range:4,defval:null}),h=(rows[0]||[]).map(x=>String(x||'').trim().toLowerCase()),ix=k=>h.indexOf(k),d=n.slice(4);
+      rows.slice(1).forEach((r,i)=>{const issue=String(r[ix('issue statement')]??'').trim();if(!issue)return;
+        jobs.push(()=>c('acts').doc(`a${d}_${i}`).set({dept:d,code:String(r[ix('code')]??'').trim(),issue,cause:String(r[ix('root cause')]??'').trim(),plan:String(r[ix('action plan')]??'').trim(),pic:String(r[ix('pic')]??'').trim(),due:iso(r[ix('when')]),status:String(r[ix('status')]??'').toUpperCase()==='DONE'?'DONE':'PENDING',order:i}))})});
+    for(let i=0;i<jobs.length;i+=25){say(`Đang nhập ${Math.min(i+25,jobs.length)}/${jobs.length}…`);await Promise.all(jobs.slice(i,i+25).map(j=>j()))}
+    say(`Đã nhập ${jobs.length} bản ghi (số liệu tháng gán vào năm ${year}).`);
+  }catch(err){say('Nhập lỗi: '+(err.message||err.code),1)}
+};
+
+(async()=>{
+  render();
+  try{db=await window.claude?.use('db')}catch(e){}
+  if(!db){say('Chưa kết nối được kho dữ liệu (cần đăng nhập). Dữ liệu sẽ không được lưu.',1);return}
+  const t=setTimeout(()=>say('Đang tải chậm, kiểm tra kết nối mạng.',1),10000),er=e=>say('Lỗi tải dữ liệu: '+(e.message||e.code),1);
+  const sub=(n,fn)=>db.collection(n).onSnapshot(s=>{clearTimeout(t);fn(s.docs);sched()},er);
+  sub('kpis',d=>{K=d.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(a.order||0)-(b.order||0))});
+  sub('vals',d=>{V={};d.forEach(x=>{V[x.id]=x.data()})});
+  sub('acts',d=>{A=d.map(x=>({id:x.id,...x.data()}))});
+  sub('plan',d=>{P=d.map(x=>({id:x.id,...x.data()}))});
+})();
+</script></body></html>
